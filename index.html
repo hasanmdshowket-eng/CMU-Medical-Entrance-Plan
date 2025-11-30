@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CMU Medicine Entrance Exam Plan</title>
+    <style>
+        :root {
+            /* Medical & Academic Palette */
+            --med-blue: #003366; /* Deep Navy */
+            --med-teal: #008080; /* Medical Teal */
+            --med-gold: #c5a059; /* Excellence Gold */
+            --med-light: #f0f8ff;
+            --white: #ffffff;
+            --text-dark: #2c3e50;
+            --text-light: #ecf0f1;
+            
+            /* Shadows for Depth */
+            --shadow-card: 0 10px 30px rgba(0, 51, 102, 0.15);
+            --shadow-float: 0 15px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        body {
+            font-family: 'Times New Roman', Times, serif;
+            background-color: #f4f7f6;
+            color: var(--text-dark);
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        /* --- Header Section --- */
+        header {
+            background: linear-gradient(135deg, var(--med-blue) 0%, #001f3f 100%);
+            color: var(--white);
+            padding: 60px 40px;
+            border-radius: 12px;
+            box-shadow: var(--shadow-float);
+            position: relative;
+            overflow: hidden;
+            text-align: center;
+            border-bottom: 6px solid var(--med-gold);
+        }
+
+        header::before {
+            content: "";
+            position: absolute;
+            top: -50px; left: -50px;
+            width: 200px; height: 200px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 50%;
+        }
+
+        header h1 {
+            font-size: 3rem;
+            margin: 0;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        header h2 {
+            font-size: 1.4rem;
+            font-weight: normal;
+            margin-top: 10px;
+            color: var(--med-gold);
+            font-style: italic;
+        }
+
+        .profile-badge {
+            background: rgba(255,255,255,0.15);
+            padding: 10px 25px;
+            border-radius: 50px;
+            display: inline-block;
+            margin-top: 20px;
+            font-weight: bold;
+            border: 1px solid var(--med-gold);
+            backdrop-filter: blur(5px);
+        }
+
+        /* --- Philosophy Section --- */
+        .philosophy {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-top: -30px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .phil-card {
+            background: var(--white);
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: var(--shadow-card);
+            border-left: 5px solid;
+            transition: transform 0.3s ease;
+        }
+
+        .phil-card:hover { transform: translateY(-5px); }
+
+        .phil-card.content { border-color: var(--med-blue); }
+        .phil-card.timing { border-color: var(--med-teal); }
+
+        .phil-card h3 {
+            margin-top: 0;
+            font-size: 1.5rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .phil-card p { font-size: 1.1rem; color: #555; }
+
+        /* --- Timeline Section --- */
+        .timeline-section {
+            margin: 60px 0;
+        }
+
+        .month-title {
+            text-align: center;
+            font-size: 2.2rem;
+            color: var(--med-blue);
+            margin-bottom: 40px;
+            position: relative;
+            display: inline-block;
+            width: 100%;
+        }
+
+        .month-title span {
+            background: #f4f7f6;
+            padding: 0 20px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .month-title::after {
+            content: "";
+            position: absolute;
+            top: 50%; left: 0; right: 0;
+            height: 2px;
+            background: #ddd;
+            z-index: 1;
+        }
+
+        /* --- Week Cards --- */
+        .week-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(480px, 1fr));
+            gap: 30px;
+        }
+
+        .week-card {
+            background: var(--white);
+            border-radius: 12px;
+            box-shadow: var(--shadow-card);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            border: 1px solid #eee;
+        }
+
+        .week-header {
+            background: var(--med-blue);
+            color: var(--white);
+            padding: 15px 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .week-number {
+            font-size: 1.2rem;
+            font-weight: bold;
+            background: var(--med-gold);
+            color: var(--med-blue);
+            width: 40px; height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+
+        .week-focus {
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .week-body {
+            padding: 25px;
+            flex-grow: 1;
+        }
+
+        .strategy-box {
+            margin-bottom: 20px;
+        }
+
+        .strategy-title {
+            font-weight: bold;
+            color: var(--med-teal);
+            margin-bottom: 5px;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .strategy-content {
+            font-size: 1.05rem;
+            color: #444;
+            padding-left: 10px;
+            border-left: 3px solid #eee;
+        }
+
+        .analysis-tag {
+            background: #ffebee;
+            color: #c62828;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            margin-left: 10px;
+            vertical-align: middle;
+        }
+
+        /* --- Action Plan Table --- */
+        .daily-routine {
+            background: var(--white);
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: var(--shadow-card);
+            margin-top: 60px;
+            border-top: 6px solid var(--med-teal);
+        }
+
+        .routine-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        .routine-table th {
+            text-align: left;
+            background: #f0f4f8;
+            padding: 15px;
+            color: var(--med-blue);
+            font-weight: bold;
+            border-bottom: 2px solid var(--med-teal);
+        }
+
+        .routine-table td {
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .routine-time {
+            font-weight: bold;
+            color: var(--med-gold);
+            width: 120px;
+        }
+
+        .icon { font-style: normal; }
+
+        @media (max-width: 768px) {
+            .philosophy, .week-grid { grid-template-columns: 1fr; }
+            header h1 { font-size: 2rem; }
+            .week-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- HEADER -->
+        <header>
+            <h1>CMU Medical Entrance Plan</h1>
+            <h2>Target: Top 10% National Performance</h2>
+            <div class="profile-badge">
+                Student: Purichaya Chareonsanti &nbsp;|&nbsp; Current Score: 68% (B1/B2) &nbsp;|&nbsp; Target: 80%+
+            </div>
+        </header>
+
+        <!-- PHILOSOPHY -->
+        <div class="philosophy">
+            <div class="phil-card content">
+                <h3><span class="icon">🧠</span> The Content Engine (Version 1)</h3>
+                <p>Focuses on the <strong>discriminator questions</strong> that separate medical students from the rest: Advanced Grammar (Inversion, Conditionals) and Scientific Inference. This builds the <em>precision</em> required for CMU.</p>
+            </div>
+            <div class="phil-card timing">
+                <h3><span class="icon">⚡</span> The Speed Engine (Version 2)</h3>
+                <p>Adopts the <strong>A-Level (TCAS 82) structure</strong>: 80 Questions in 90 Minutes. Every practice session enforces strict time limits to build the <em>speed</em> required to finish the exam.</p>
+            </div>
+        </div>
+
+        <!-- MONTH 1 -->
+        <div class="timeline-section">
+            <div class="month-title"><span>MONTH 1: FOUNDATION & MECHANICS</span></div>
+            <div class="week-grid">
+                
+                <!-- WEEK 1 -->
+                <div class="week-card">
+                    <div class="week-header">
+                        <div class="week-focus">Week 1: Advanced Grammar</div>
+                        <div class="week-number">1</div>
+                    </div>
+                    <div class="week-body">
+                        <div class="strategy-box">
+                            <div class="strategy-title">🔍 Content Focus (Precision)</div>
+                            <div class="strategy-content">
+                                <strong>Negative Inversion & Conditionals:</strong> Master structures like "Seldom does lightning strike" and "Had I known."
+                                <span class="analysis-tag">Fixes Q64, Q68</span>
+                            </div>
+                        </div>
+                        <div class="strategy-box">
+                            <div class="strategy-title">⏱️ Timing Drill (Speed)</div>
+                            <div class="strategy-content">
+                                <strong>Cloze Test Speed Runs:</strong> Complete 15-item grammar cloze passages in <strong>10 minutes max</strong>. Force decision making.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- WEEK 2 -->
+                <div class="week-card">
+                    <div class="week-header">
+                        <div class="week-focus">Week 2: Vocab & Patterns</div>
+                        <div class="week-number">2</div>
+                    </div>
+                    <div class="week-body">
+                        <div class="strategy-box">
+                            <div class="strategy-title">🔍 Content Focus (Precision)</div>
+                            <div class="strategy-content">
+                                <strong>Phrasal Verbs & Collocations:</strong> Study 3-part phrasals (e.g., "catch up with") and fixed pairs (e.g., "highly likely").
+                                <span class="analysis-tag">Fixes Q52, Q57</span>
+                            </div>
+                        </div>
+                        <div class="strategy-box">
+                            <div class="strategy-title">⏱️ Timing Drill (Speed)</div>
+                            <div class="strategy-content">
+                                <strong>Paragraph Org Sprints:</strong> Practice rearranging 5 sentences into a coherent paragraph. <strong>Target: 2 mins per set.</strong>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- WEEK 3 -->
+                <div class="week-card">
+                    <div class="week-header">
+                        <div class="week-focus">Week 3: Scientific Inference</div>
+                        <div class="week-number">3</div>
+                    </div>
+                    <div class="week-body">
+                        <div class="strategy-box">
+                            <div class="strategy-title">🔍 Content Focus (Precision)</div>
+                            <div class="strategy-content">
+                                <strong>Tone & Implication:</strong> Read medical journals (Nature/BBC Health). Identify what is <em>implied</em> but not stated.
+                                <span class="analysis-tag">Fixes Q78-80</span>
+                            </div>
+                        </div>
+                        <div class="strategy-box">
+                            <div class="strategy-title">⏱️ Timing Drill (Speed)</div>
+                            <div class="strategy-content">
+                                <strong>Conversation Blitz:</strong> Solve 20 conversation questions in <strong>12 minutes</strong>. This section must be a "free score" zone.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- WEEK 4 -->
+                <div class="week-card">
+                    <div class="week-header">
+                        <div class="week-focus">Week 4: Synthesis</div>
+                        <div class="week-number">4</div>
+                    </div>
+                    <div class="week-body">
+                        <div class="strategy-box">
+                            <div class="strategy-title">🔍 Content Focus (Precision)</div>
+                            <div class="strategy-content">
+                                <strong>Multi-Text Comparison:</strong> Read 2 articles on the same topic. List 3 contradictions. Focus on Q90/Q100 synthesis logic.
+                                <span class="analysis-tag">Fixes Q87-90</span>
+                            </div>
+                        </div>
+                        <div class="strategy-box">
+                            <div class="strategy-title">⏱️ Timing Drill (Speed)</div>
+                            <div class="strategy-content">
+                                <strong>Visual Scanning:</strong> Ads, Graphs, Schedules. Find the specific detail (Date, Price, % increase) in <strong>30 seconds</strong>.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- MONTH 2 -->
+        <div class="timeline-section">
+            <div class="month-title"><span>MONTH 2: SIMULATION & SPEED</span></div>
+            <div class="week-grid">
+                
+                <!-- WEEK 5 -->
+                <div class="week-card">
+                    <div class="week-header">
+                        <div class="week-focus">Week 5: Long Text Survival</div>
+                        <div class="week-number">5</div>
+                    </div>
+                    <div class="week-body">
+                        <div class="strategy-box">
+                            <div class="strategy-title">🔍 Content Focus (Medical)</div>
+                            <div class="strategy-content">
+                                <strong>Medical Science Content:</strong> Read articles on Genetics, Physiology, and Chemistry in English.
+                            </div>
+                        </div>
+                        <div class="strategy-box">
+                            <div class="strategy-title">⏱️ Timing Drill (Speed)</div>
+                            <div class="strategy-content">
+                                <strong>Structure Mapping:</strong> Read ONLY the first and last sentence of every paragraph in a long text. <strong>Time limit: 90 seconds.</strong> Then answer main idea questions.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- WEEK 6 -->
+                <div class="week-card">
+                    <div class="week-header">
+                        <div class="week-focus">Week 6: Reference & Triage</div>
+                        <div class="week-number">6</div>
+                    </div>
+                    <div class="week-body">
+                        <div class="strategy-box">
+                            <div class="strategy-title">🔍 Content Focus (Precision)</div>
+                            <div class="strategy-content">
+                                <strong>The "This" Trap:</strong> Circle every pronoun (it, they, this) and draw an arrow to its noun. Crucial for complex medical texts.
+                                <span class="analysis-tag">Fixes Q98</span>
+                            </div>
+                        </div>
+                        <div class="strategy-box">
+                            <div class="strategy-title">⏱️ Timing Drill (Speed)</div>
+                            <div class="strategy-content">
+                                <strong>Vocab Triage:</strong> Practice "educated guessing" for unknown words based on context (+/- charge). Don't get stuck.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- WEEK 7 -->
+                <div class="week-card" style="border: 2px solid var(--error);">
+                    <div class="week-header" style="background: #c62828;">
+                        <div class="week-focus">Week 7: HELL WEEK (Simulations)</div>
+                        <div class="week-number" style="background: white; color: #c62828;">7</div>
+                    </div>
+                    <div class="week-body">
+                        <div class="strategy-box">
+                            <div class="strategy-title" style="color: #c62828;">🔥 Full Exam Simulation</div>
+                            <div class="strategy-content">
+                                <strong>Mon, Wed, Fri:</strong> Complete a full 80-question A-Level paper in <strong>90 minutes strict</strong>. No pauses.
+                            </div>
+                        </div>
+                        <div class="strategy-box">
+                            <div class="strategy-title">📝 Analysis</div>
+                            <div class="strategy-content">
+                                <strong>Tue, Thu, Sat:</strong> Deep dive analysis. Why did you miss it? Misread? Vocab? Grammar? Log every error.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- WEEK 8 -->
+                <div class="week-card">
+                    <div class="week-header">
+                        <div class="week-focus">Week 8: Taper & Polish</div>
+                        <div class="week-number">8</div>
+                    </div>
+                    <div class="week-body">
+                        <div class="strategy-box">
+                            <div class="strategy-title">🔍 Content Focus</div>
+                            <div class="strategy-content">
+                                <strong>Weakness Review:</strong> Re-test specifically on "Negative Inversion" and "Passive Voice" errors.
+                            </div>
+                        </div>
+                        <div class="strategy-box">
+                            <div class="strategy-title">🧘 Mental State</div>
+                            <div class="strategy-content">
+                                <strong>Rest & Confidence:</strong> Light review of synonyms. Sleep hygiene focus. No heavy testing 48 hours before the exam.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- DAILY ROUTINE -->
+        <div class="daily-routine">
+            <h3 style="color: var(--med-blue); border-bottom: 2px solid var(--med-gold); padding-bottom: 10px;">SAMPLE DAILY SCHEDULE (2.5 HOURS)</h3>
+            <table class="routine-table">
+                <tr>
+                    <th class="routine-time">Time</th>
+                    <th>Activity</th>
+                    <th>Goal / Mindset</th>
+                </tr>
+                <tr>
+                    <td class="routine-time">0 - 15 min</td>
+                    <td><strong>High-Speed Warmup</strong></td>
+                    <td>Do 10 Conversation or Vocab questions as fast as possible to wake up the brain.</td>
+                </tr>
+                <tr>
+                    <td class="routine-time">15 - 75 min</td>
+                    <td><strong>Deep Work (Content)</strong></td>
+                    <td>Focus on the weekly topic (e.g., Inversion or Scientific Inference). Study the rules, take notes, do untimed practice for accuracy.</td>
+                </tr>
+                <tr>
+                    <td class="routine-time">75 - 105 min</td>
+                    <td><strong>Timed Drill (Speed)</strong></td>
+                    <td>Do a Reading Passage or Cloze test with a strict timer (e.g., 8 mins for reading). simulate exam pressure.</td>
+                </tr>
+                <tr>
+                    <td class="routine-time">105 - 150 min</td>
+                    <td><strong>Review & Vocab</strong></td>
+                    <td>Check answers. Log mistakes in "Error Notebook." Review 10 new medical words.</td>
+                </tr>
+            </table>
+        </div>
+
+    </div>
+
+</body>
+</html>
